@@ -14,6 +14,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth, logout } from '@/hooks/useAuth';
 import { useTheme } from '@/contexts/ThemeContext';
+import useEnhancedChat from '@/hooks/useEnhancedChat';
 import SimpleThinkingIndicator from './SimpleThinkingIndicator';
 import ProfessionalMessageRenderer from './ProfessionalMessageRenderer';
 import FloatingParticles from './FloatingParticles';
@@ -68,6 +69,37 @@ interface Message {
   timestamp: Date;
   model?: string;
   responseTime?: number;
+  marketSnapshot?: {
+    symbol: string;
+    price: number;
+    change24hPct: number;
+    volume24h: number;
+    marketCap: number;
+    timestamp: number;
+    sources: string[];
+    tolerancePct: number;
+    stale: boolean;
+  };
+  analysis?: {
+    methodology: string;
+    dataRequirements: string[];
+    gathering: string;
+    assessment: string;
+    recommendation: string;
+  };
+  visuals?: {
+    metrics: Array<{
+      label: string;
+      value: string;
+    }>;
+    charts: Array<{
+      type: string;
+      title: string;
+      xKey: string;
+      yKey: string;
+      data: any[];
+    }>;
+  };
   reactions?: {
     like?: boolean;
     dislike?: boolean;
@@ -243,6 +275,9 @@ export default function ThreePanelChatInterface({ userId, advisorId }: ThreePane
   const [thinkingMessage, setThinkingMessage] = useState('');
   const [streamingMessage, setStreamingMessage] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
+  const [canStopGeneration, setCanStopGeneration] = useState(false);
+  const [abortController, setAbortController] = useState<AbortController | null>(null);
+  const [showThinkingProcess, setShowThinkingProcess] = useState(false);
   const [editingConversationId, setEditingConversationId] = useState<string | null>(null);
   const [editingTitle, setEditingTitle] = useState('');
   const [advancedSearchOpen, setAdvancedSearchOpen] = useState(false);
@@ -262,11 +297,15 @@ export default function ThreePanelChatInterface({ userId, advisorId }: ThreePane
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const speechRecognition = useRef<any>(null);
+  const hasInitialized = useRef(false);
   
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const { user } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  
+  // Enhanced chat hook
+  const enhancedChat = useEnhancedChat();
 
   // Initialize speech recognition
   useEffect(() => {
@@ -382,13 +421,17 @@ export default function ThreePanelChatInterface({ userId, advisorId }: ThreePane
         e.preventDefault();
         toggleTheme();
       }
-      // Escape: Close modals
+      // Escape: Close modals or stop generation
       else if (e.key === 'Escape') {
-        setShowKeyboardShortcuts(false);
-        setAdvancedSearchOpen(false);
-        if (editingConversationId) {
-          setEditingConversationId(null);
-          setEditingTitle('');
+        if (canStopGeneration) {
+          stopGeneration();
+        } else {
+          setShowKeyboardShortcuts(false);
+          setAdvancedSearchOpen(false);
+          if (editingConversationId) {
+            setEditingConversationId(null);
+            setEditingTitle('');
+          }
         }
       }
     };
@@ -441,7 +484,70 @@ export default function ThreePanelChatInterface({ userId, advisorId }: ThreePane
     setCurrentConversationId(conversationId);
   };
 
-  // Enhanced send message with streaming support
+  // Function to refresh market data for a specific message
+  const refreshMarketData = async (messageId: string) => {
+    try {
+      const response = await fetch(`/api/chat/refresh-market-data/${messageId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+
+      if (!response.ok) throw new Error('Failed to refresh market data');
+
+      const data = await response.json();
+      
+      // Update the message with new market data
+      setMessages(prev =>
+        prev.map(msg =>
+          msg.id === messageId
+            ? {
+                ...msg,
+                marketSnapshot: data.marketSnapshot,
+                analysis: data.analysis,
+                visuals: data.visuals
+              }
+            : msg
+        )
+      );
+    } catch (error) {
+      console.error('Error refreshing market data:', error);
+      toast({
+        title: "Failed to refresh market data",
+        description: "Please try again later",
+        variant: "destructive"
+      });
+    }
+  };
+
+  // Stop generation function
+  const stopGeneration = () => {
+    if (abortController) {
+      abortController.abort();
+      setAbortController(null);
+    }
+    setIsLoading(false);
+    setIsStreaming(false);
+    setCanStopGeneration(false);
+    setThinkingMessage('');
+    setStreamingMessage('');
+    setProcessingStage(null);
+    
+    toast({
+      title: "Processing Stopped",
+      description: "AI processing has been stopped.",
+    });
+  };
+
+  const updateProcessingStage = (stage: 'analyzing'|'gathering'|'synthesizing'|'responding'|null) => {
+    setProcessingStage(stage);
+    if (stage) {
+      setThinkingMessage(`AI is ${stage} your request...`);
+    } else {
+      setThinkingMessage('');
+    }
+  };
+
+  // Enhanced send message with real data and stop functionality
   const sendMessage = async () => {
     if (!input.trim() || isLoading || !currentConversationId) return;
 
@@ -456,68 +562,64 @@ export default function ThreePanelChatInterface({ userId, advisorId }: ThreePane
     const userInput = input;
     setInput('');
     setIsLoading(true);
-    setIsStreaming(true);
-    setStreamingMessage('');
-    setThinkingMessage('Analyzing your financial question...');
+    setCanStopGeneration(true);
+    
+    // Create abort controller for stopping generation
+    const controller = new AbortController();
+    setAbortController(controller);
+
+    // Show minimal thinking process
+    setThinkingMessage('Processing your request...');
 
     try {
-      const response = await fetch('/api/chat/send-enhanced', {
+      // Use enhanced chat with real-time data integration
+      const response = await fetch('/api/chat/send-with-snapshot', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify({
           conversationId: currentConversationId,
           message: userInput,
           userId,
           advisorId
-        })
+        }),
+        signal: controller.signal
       });
 
       if (!response.ok) throw new Error('Failed to send message');
-
+      
       const data = await response.json();
       
-      // Simulate streaming by gradually showing the response
-      const fullResponse = data.response;
-      const streamingMessageId = (Date.now() + 1).toString();
+      if (!data.success) throw new Error(data.message || 'Failed to process message');
       
-      // Add empty AI message that will be filled with streaming content
+      // Add AI response immediately (no streaming simulation)
       const aiMessage: Message = {
-        id: streamingMessageId,
-        content: '',
+        id: (Date.now() + 1).toString(),
+        content: data.response,
         role: 'assistant',
         timestamp: new Date(),
-        model: data.model,
-        responseTime: data.responseTime
+        model: data.model || 'gpt-4o',
+        responseTime: data.responseTime,
+        marketSnapshot: data.marketSnapshot,
+        analysis: data.analysis,
+        visuals: data.visuals,
+        realTimeData: data.realTimeData
       };
 
       setMessages(prev => [...prev, aiMessage]);
-
-      // Simulate streaming by showing text progressively
-      const words = fullResponse.split(' ');
-      for (let i = 0; i <= words.length; i++) {
-        const partialContent = words.slice(0, i).join(' ');
-        setStreamingMessage(partialContent);
-        
-        // Update the actual message
-        setMessages(prev => 
-          prev.map(msg => 
-            msg.id === streamingMessageId 
-              ? { ...msg, content: partialContent }
-              : msg
-          )
-        );
-        
-        // Add delay for streaming effect
-        if (i < words.length) {
-          await new Promise(resolve => setTimeout(resolve, 50));
-        }
-      }
       
       // Invalidate queries to ensure consistency
       queryClient.invalidateQueries({ queryKey: ['/api/chat/messages', currentConversationId] });
       queryClient.invalidateQueries({ queryKey: ['/api/chat/conversations'] });
 
-    } catch (error) {
+    } catch (error: any) {
+      if (error.name === 'AbortError') {
+        // Request was aborted by user
+        return;
+      }
+      
+      console.error('Chat error:', error);
       toast({
         title: "Error",
         description: "Failed to send message. Please try again.",
@@ -525,8 +627,8 @@ export default function ThreePanelChatInterface({ userId, advisorId }: ThreePane
       });
     } finally {
       setIsLoading(false);
-      setIsStreaming(false);
-      setStreamingMessage('');
+      setCanStopGeneration(false);
+      setAbortController(null);
       setThinkingMessage('');
     }
   };
@@ -839,12 +941,49 @@ export default function ThreePanelChatInterface({ userId, advisorId }: ThreePane
 
   // Auto-start first conversation or create new one (only once)
   useEffect(() => {
-    if (conversations.length > 0 && !currentConversationId && !isCreatingConversation) {
-      setCurrentConversationId(conversations[0].id);
-    } else if (conversations.length === 0 && !currentConversationId && !isCreatingConversation) {
-      startNewConversation();
+    // Only run this effect once when the component mounts
+    if (!hasInitialized.current) {
+      hasInitialized.current = true;
+      
+      if (conversations.length > 0 && !currentConversationId) {
+        setCurrentConversationId(conversations[0].id);
+      } else if (conversations.length === 0 && !currentConversationId) {
+        // Create a separate function for initial conversation creation
+        const createInitialConversation = async () => {
+          try {
+            setIsCreatingConversation(true);
+            const response = await fetch('/api/chat/conversations/new', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                userId,
+                advisorId,
+                title: 'New Chat'
+              })
+            });
+
+            if (!response.ok) throw new Error('Failed to create conversation');
+
+            const newConversation = await response.json();
+            setCurrentConversationId(newConversation.id);
+            setMessages([]);
+
+            queryClient.invalidateQueries({ queryKey: ['/api/chat/conversations'] });
+          } catch (error) {
+            toast({
+              title: "Error",
+              description: "Failed to start new conversation.",
+              variant: "destructive",
+            });
+          } finally {
+            setIsCreatingConversation(false);
+          }
+        };
+        
+        createInitialConversation();
+      }
     }
-  }, [conversations, currentConversationId, isCreatingConversation, startNewConversation]);
+  }, [conversations, currentConversationId, userId, advisorId, queryClient, toast]);
 
   return (
     <div className="h-screen flex bg-background relative">
@@ -1604,24 +1743,21 @@ export default function ThreePanelChatInterface({ userId, advisorId }: ThreePane
                   ))
                 )}
                 
-                {/* Simple Thinking Indicator */}
+                {/* Simple Thinking Indicator - Non-intrusive */}
                 {(isLoading || isStreaming) && (
-                  <div className="px-4 py-6">
-                    <SimpleThinkingIndicator 
-                      message={isStreaming ? 'Generating your personalized financial response...' : thinkingMessage || 'Analyzing your financial question...'}
-                    />
-                    
-                    {/* Show Visual Data Generator if file analysis data exists */}
-                    {fileAnalysisData.length > 0 && (
-                      <div className="mt-6">
-                        <VisualDataGenerator
-                          analysisData={fileAnalysisData}
-                          isGenerating={isStreaming}
-                          fileType="image"
-                          className="animate-fade-in-3d"
-                        />
-                      </div>
-                    )}
+                  <div className="flex justify-start">
+                    <div className="flex items-center gap-3">
+                      <Avatar className="h-8 w-8">
+                        <AvatarFallback className="bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+                          <Bot className="h-4 w-4" />
+                        </AvatarFallback>
+                      </Avatar>
+                      <SimpleThinkingIndicator 
+                        message={thinkingMessage || 'Processing your request...'}
+                        showDetailedSteps={false}
+                        className="max-w-sm"
+                      />
+                    </div>
                   </div>
                 )}
                 
@@ -1659,18 +1795,30 @@ export default function ThreePanelChatInterface({ userId, advisorId }: ThreePane
                       )}
                     </Button>
                   </div>
-                  <Button
-                    onClick={sendMessage}
-                    disabled={!input.trim() || isLoading}
-                    className="h-11 px-4"
-                    data-testid="button-send"
-                  >
-                    {isLoading ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Send className="h-4 w-4" />
-                    )}
-                  </Button>
+                  {canStopGeneration ? (
+                    <Button
+                      onClick={stopGeneration}
+                      variant="destructive"
+                      className="h-11 px-4"
+                      data-testid="button-stop"
+                    >
+                      <X className="h-4 w-4" />
+                      Stop
+                    </Button>
+                  ) : (
+                    <Button
+                      onClick={sendMessage}
+                      disabled={!input.trim() || isLoading}
+                      className="h-11 px-4"
+                      data-testid="button-send"
+                    >
+                      {isLoading ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <Send className="h-4 w-4" />
+                      )}
+                    </Button>
+                  )}
                 </div>
                 <div className="text-xs text-muted-foreground text-center mt-2">
                   Press Enter to send, Shift + Enter for new line

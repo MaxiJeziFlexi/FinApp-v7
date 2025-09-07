@@ -41,6 +41,7 @@ import AdminMonitoring from "@/pages/admin-monitoring";
 import UpgradePage from "@/pages/upgrade";
 import Onboarding from "@/pages/onboarding";
 import Chat from "@/pages/chat";
+import VisualizationTestPage from "@/pages/VisualizationTestPage";
 
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { useHeatMapTracking } from "@/hooks/useHeatMapTracking";
@@ -242,6 +243,7 @@ function Router() {
           {/* Other admin accessible routes */}
           <Route path="/learning-progress" component={LearningProgress} />
           <Route path="/test" component={ComprehensiveTest} />
+          <Route path="/visualization-test" component={VisualizationTestPage} />
           <Route path="/upgrade" component={UpgradePage} />
           <Route path="/pricing" component={UpgradePage} />
           <Route path="/privacy" component={Privacy} />

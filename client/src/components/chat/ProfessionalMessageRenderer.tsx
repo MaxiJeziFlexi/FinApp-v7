@@ -1,26 +1,139 @@
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import ThinkingAnimation from './ThinkingAnimation';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, PieChart, Pie, Cell } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { TrendingUp, TrendingDown, DollarSign, Target, AlertCircle, CheckCircle, Brain, Search, BarChart3, Zap } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { TrendingUp, TrendingDown, DollarSign, Target, AlertCircle, CheckCircle, Brain, Search, BarChart3, Zap, RefreshCw, Clock, Loader2 } from 'lucide-react';
+import DOMPurify from 'dompurify';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { OrbitControls } from '@react-three/drei';
+
+interface FinancialVisualization {
+  type: '3DChart';
+  chart: string;
+  nodes: Array<{id: string, value: number, position: [number, number, number]}>;
+  edges: Array<{from: string, to: string, label: string}>;
+  suggestions: string[];
+}
 
 interface MessageData {
   content: string;
+  visualization?: FinancialVisualization;
   dataVisualization?: {
     type: 'chart' | 'metrics' | 'comparison' | 'recommendation';
     data: any;
     title?: string;
   };
+  marketSnapshot?: {
+    symbol: string;
+    price: number;
+    change24hPct: number;
+    volume24h: number;
+    marketCap: number;
+    timestamp: number;
+    sources: string[];
+    tolerancePct: number;
+    stale: boolean;
+  };
+  analysis?: {
+    methodology: string;
+    dataRequirements: string[];
+    gathering: string;
+    assessment: string;
+    recommendation: string;
+  };
+  visuals?: {
+    metrics: Array<{
+      label: string;
+      value: string;
+    }>;
+    charts: Array<{
+      type: string;
+      title: string;
+      xKey: string;
+      yKey: string;
+      data: any[];
+    }>;
+  };
+  thinking?: string;
+  responseTime?: number;
+  model?: string;
+  metadata?: {
+    processingStages?: {
+      analyzing?: boolean;
+      gatheringData?: boolean;
+      synthesizing?: boolean;
+      responding?: boolean;
+    };
+  };
 }
+
+const ThreeJSVisualization = ({ visualization }: { visualization: FinancialVisualization }) => {
+  return (
+    <div className="w-full h-96 bg-gray-50 rounded-lg overflow-hidden">
+      <Canvas camera={{ position: [0, 0, 5], fov: 50 }}>
+        <ambientLight intensity={0.5} />
+        <pointLight position={[10, 10, 10]} />
+        {visualization.nodes.map((node) => (
+          <mesh key={node.id} position={node.position}>
+            <sphereGeometry args={[0.2 + (node.value / 10000), 16, 16]} />
+            <meshStandardMaterial color="#3b82f6" />
+          </mesh>
+        ))}
+        <OrbitControls enableZoom={true} enablePan={true} />
+      </Canvas>
+      {visualization.suggestions.length > 0 && (
+        <div className="p-4 bg-white border-t">
+          <h4 className="font-medium mb-2">AI Suggestions:</h4>
+          <ul className="space-y-1">
+            {visualization.suggestions.map((suggestion, i) => (
+              <li key={i} className="text-sm">• {suggestion}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+};
 
 interface ProfessionalMessageRendererProps {
   message: MessageData;
   role: 'user' | 'assistant';
+  onRefresh?: (messageId: string) => void;
+  messageId?: string;
+  settings?: {
+    showThinkingProcess?: boolean;
+    showActions?: boolean;
+    showAnalysisSteps?: boolean;
+  };
 }
 
-// Enhanced Bitcoin and crypto analysis detection
+const MetricsDisplay = ({ data }: { data: any }) => {
+  if (!data || !data.keyMetrics || !Array.isArray(data.keyMetrics)) {
+    return null;
+  }
+  
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {data.keyMetrics.map((metric: any, index: number) => (
+        <div key={index} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
+          <div>
+            <p className="text-sm font-medium">{metric.label}</p>
+            <p className="text-lg font-bold">{metric.value}</p>
+          </div>
+          <div className={`flex items-center gap-1 ${metric.trend === 'up' ? 'text-green-600' : 'text-red-600'}`}>
+            {metric.trend === 'up' ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
+            <span className="text-sm font-medium">{metric.change}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
 const generateVisualizationData = (content: string) => {
   const lowerContent = content.toLowerCase();
   
@@ -45,82 +158,9 @@ const generateVisualizationData = (content: string) => {
         ],
         recommendations: [
           'Consider dollar-cost averaging strategy for entry',
-          'Set risk management at 25% portfolio maximum',
-          'Monitor key resistance levels at $70k and $85k',
-          'Track institutional flows and ETF adoption metrics'
-        ]
-      }
-    };
-  }
-  
-  if (lowerContent.includes('investment') || lowerContent.includes('portfolio')) {
-    return {
-      type: 'chart',
-      title: 'Portfolio Performance Analysis',
-      data: {
-        chartData: [
-          { month: 'Jan', value: 4000, benchmark: 3800 },
-          { month: 'Feb', value: 4200, benchmark: 3900 },
-          { month: 'Mar', value: 4100, benchmark: 4000 },
-          { month: 'Apr', value: 4400, benchmark: 4200 },
-          { month: 'May', value: 4600, benchmark: 4300 },
-          { month: 'Jun', value: 4800, benchmark: 4500 }
-        ],
-        metrics: {
-          totalReturn: '+12.5%',
-          sharpeRatio: '1.34',
-          volatility: '8.2%',
-          maxDrawdown: '-2.1%'
-        }
-      }
-    };
-  }
-  
-  if (lowerContent.includes('budget') || lowerContent.includes('expense')) {
-    return {
-      type: 'chart',
-      title: 'Monthly Budget Breakdown',
-      data: {
-        pieData: [
-          { name: 'Housing', value: 35, color: '#0088FE' },
-          { name: 'Food', value: 15, color: '#00C49F' },
-          { name: 'Transportation', value: 12, color: '#FFBB28' },
-          { name: 'Entertainment', value: 8, color: '#FF8042' },
-          { name: 'Savings', value: 20, color: '#8884D8' },
-          { name: 'Other', value: 10, color: '#82CA9D' }
-        ],
-        recommendations: [
-          'Consider reducing entertainment budget by 2%',
-          'Increase emergency savings allocation',
-          'Look for housing cost optimization opportunities'
-        ]
-      }
-    };
-  }
-  
-  if (lowerContent.includes('market') || lowerContent.includes('stock') || lowerContent.includes('analysis')) {
-    return {
-      type: 'metrics',
-      title: 'Real-Time Market Intelligence',
-      data: {
-        keyMetrics: [
-          { label: 'S&P 500', value: '4,185.47', change: '+1.2%', trend: 'up' },
-          { label: 'Nasdaq', value: '12,987.93', change: '-0.8%', trend: 'down' },
-          { label: 'VIX', value: '18.42', change: '+2.1%', trend: 'up' },
-          { label: 'Confidence', value: '85%', change: 'High', trend: 'up' }
-        ],
-        insights: [
-          'AI-powered analysis using autonomous web search',
-          'Multi-source data verification from Bloomberg, Reuters, WSJ',
-          'Real-time sentiment analysis from social media and news',
-          'Technical indicators suggest continuation patterns',
-          'Institutional flows remain bullish across major indices'
-        ],
-        recommendations: [
-          'Monitor key support/resistance levels for entry points',
-          'Consider sector rotation opportunities in current cycle',
-          'Use risk management with 2-3% position sizing',
-          'Track Federal Reserve policy changes for macro shifts'
+          'Allocate 5-10% of portfolio to crypto assets',
+          'Set stop-loss at $58,000 support level',
+          'Rebalance quarterly to maintain target allocation'
         ]
       }
     };
@@ -129,248 +169,74 @@ const generateVisualizationData = (content: string) => {
   return null;
 };
 
-const MetricsDisplay = ({ data }: { data: any }) => (
-  <div className="grid grid-cols-2 gap-3 mb-4">
-    {data.keyMetrics?.map((metric: any, index: number) => (
-      <Card key={index} className="p-3">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-xs font-medium text-muted-foreground">{metric.label}</p>
-            <p className="text-sm font-bold">{metric.value}</p>
-          </div>
-          <div className={`flex items-center gap-1 text-xs ${
-            metric.trend === 'up' ? 'text-green-600' : 'text-red-600'
-          }`}>
-            {metric.trend === 'up' ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-            {metric.change}
-          </div>
-        </div>
-      </Card>
-    ))}
-  </div>
-);
-
-const ChartDisplay = ({ data }: { data: any }) => {
-  if (data.chartData) {
-    return (
-      <div className="mb-4">
-        <ResponsiveContainer width="100%" height={200}>
-          <LineChart data={data.chartData}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="month" />
-            <YAxis />
-            <Tooltip />
-            <Line type="monotone" dataKey="value" stroke="#8884d8" strokeWidth={2} />
-            <Line type="monotone" dataKey="benchmark" stroke="#82ca9d" strokeWidth={2} strokeDasharray="5 5" />
-          </LineChart>
-        </ResponsiveContainer>
-        {data.metrics && (
-          <div className="grid grid-cols-4 gap-2 mt-2">
-            {Object.entries(data.metrics).map(([key, value]) => (
-              <div key={key} className="text-center p-2 bg-muted/30 rounded">
-                <p className="text-xs text-muted-foreground capitalize">{key.replace(/([A-Z])/g, ' $1')}</p>
-                <p className="font-semibold text-sm">{value as string}</p>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    );
+export default function ProfessionalMessageRenderer({ 
+  message, 
+  role, 
+  onRefresh,
+  settings = {
+    showThinkingProcess: true,
+    showActions: true,
+    showAnalysisSteps: true
   }
-
-  if (data.pieData) {
-    return (
-      <div className="mb-4">
-        <ResponsiveContainer width="100%" height={200}>
-          <PieChart>
-            <Pie
-              data={data.pieData}
-              cx="50%"
-              cy="50%"
-              labelLine={false}
-              label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-              outerRadius={80}
-              fill="#8884d8"
-              dataKey="value"
-            >
-              {data.pieData.map((entry: any, index: number) => (
-                <Cell key={`cell-${index}`} fill={entry.color} />
-              ))}
-            </Pie>
-            <Tooltip />
-          </PieChart>
-        </ResponsiveContainer>
-      </div>
-    );
-  }
-
-  return null;
-};
-
-const RecommendationsList = ({ recommendations }: { recommendations: string[] }) => (
-  <div className="space-y-2">
-    <h4 className="text-sm font-semibold flex items-center gap-2">
-      <Target className="w-4 h-4" />
-      Key Recommendations
-    </h4>
-    {recommendations.map((rec, index) => (
-      <div key={index} className="flex items-start gap-2 text-sm">
-        <CheckCircle className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-        <span>{rec}</span>
-      </div>
-    ))}
-  </div>
-);
-
-const InsightsList = ({ insights }: { insights: string[] }) => (
-  <div className="space-y-2">
-    <h4 className="text-sm font-semibold flex items-center gap-2">
-      <Brain className="w-4 h-4" />
-      AI Intelligence Insights
-    </h4>
-    {insights.map((insight, index) => (
-      <div key={index} className="flex items-start gap-2 text-sm text-muted-foreground">
-        <Zap className="w-3 h-3 text-blue-500 mt-1 flex-shrink-0" />
-        <span>{insight}</span>
-      </div>
-    ))}
-  </div>
-);
-
-// Enhanced Analysis Structure Detector
-const detectAnalysisStructure = (content: string) => {
-  const sections = {
-    approach: content.match(/📝.*?My Personalized Analysis Approach[:\s]*(.+?)(?=🔍|$)/s)?.[1]?.trim(),
-    dataNeeds: content.match(/🔍.*?What I Need to Find[:\s]*(.+?)(?=⚡|$)/s)?.[1]?.trim(),
-    gathering: content.match(/⚡.*?Gathering Information[:\s]*(.+?)(?=📊|$)/s)?.[1]?.trim(),
-    assessment: content.match(/📊.*?My Smart Assessment[:\s]*(.+?)(?=💡|$)/s)?.[1]?.trim(),
-    recommendation: content.match(/💡.*?My Recommendation[:\s]*(.+?)(?=$)/s)?.[1]?.trim()
-  };
-
-  const hasStructure = Object.values(sections).some(section => section && section.length > 10);
-  return hasStructure ? sections : null;
-};
-
-const StructuredAnalysisDisplay = ({ sections }: { sections: any }) => (
-  <div className="space-y-4 border-l-4 border-blue-500 pl-4">
-    <div className="flex items-center gap-2 text-sm font-semibold text-blue-600">
-      <Brain className="w-4 h-4" />
-      Reptile Agent Structured Analysis
-    </div>
-    
-    {sections.approach && (
-      <div className="space-y-2">
-        <h5 className="font-medium text-sm flex items-center gap-2">
-          📝 Analysis Approach
-        </h5>
-        <p className="text-sm text-muted-foreground">{sections.approach}</p>
-      </div>
-    )}
-    
-    {sections.dataNeeds && (
-      <div className="space-y-2">
-        <h5 className="font-medium text-sm flex items-center gap-2">
-          <Search className="w-4 h-4" />
-          Data Requirements
-        </h5>
-        <p className="text-sm text-muted-foreground">{sections.dataNeeds}</p>
-      </div>
-    )}
-    
-    {sections.gathering && (
-      <div className="space-y-2">
-        <h5 className="font-medium text-sm flex items-center gap-2">
-          ⚡ Real-Time Data Gathering
-        </h5>
-        <p className="text-sm text-muted-foreground">{sections.gathering}</p>
-      </div>
-    )}
-    
-    {sections.assessment && (
-      <div className="space-y-2">
-        <h5 className="font-medium text-sm flex items-center gap-2">
-          <BarChart3 className="w-4 h-4" />
-          Smart Assessment
-        </h5>
-        <p className="text-sm text-muted-foreground">{sections.assessment}</p>
-      </div>
-    )}
-    
-    {sections.recommendation && (
-      <div className="space-y-2">
-        <h5 className="font-medium text-sm flex items-center gap-2">
-          💡 Personalized Recommendations
-        </h5>
-        <p className="text-sm text-muted-foreground">{sections.recommendation}</p>
-      </div>
-    )}
-  </div>
-);
-
-export default function ProfessionalMessageRenderer({ message, role }: ProfessionalMessageRendererProps) {
-  const visualization = role === 'assistant' ? 
-    message.dataVisualization || generateVisualizationData(message.content) : 
-    null;
-    
-  // Detect structured analysis format
-  const structuredAnalysis = role === 'assistant' ? detectAnalysisStructure(message.content) : null;
+}: ProfessionalMessageRendererProps) {
+  const visualization = role === 'assistant' ? message.visualization : null;
+  const structuredAnalysis = role === 'assistant' ? message.analysis : null;
+  const visuals = message.visuals || null;
+  const actions = message.metadata?.actionsTaken || [];
 
   return (
     <div className="space-y-4">
-      {/* Structured Analysis Display (if detected) */}
-      {structuredAnalysis && role === 'assistant' && (
-        <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 border-blue-200 dark:border-blue-800">
-          <CardContent className="pt-4">
-            <StructuredAnalysisDisplay sections={structuredAnalysis} />
-          </CardContent>
-        </Card>
+      {role === 'assistant' && message.visualization && (
+        <ThreeJSVisualization visualization={message.visualization} />
       )}
-
-      {/* Main message content */}
+      
+      {visuals?.metrics && <MetricsDisplay data={visuals} />}
+      
       <div className="prose prose-sm dark:prose-invert max-w-none">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>
           {message.content}
         </ReactMarkdown>
       </div>
 
-      {/* Enhanced Data visualization for assistant messages */}
-      {visualization && role === 'assistant' && (
-        <Card className="bg-gradient-to-br from-background to-muted/30 border-primary/20">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm flex items-center gap-2">
-              <Brain className="w-4 h-4 text-blue-500" />
-              {visualization.title || 'Real-Time Financial Intelligence'}
-              <Badge variant="secondary" className="ml-auto text-xs">
-                <Zap className="w-3 h-3 mr-1" />
-                Live Data
-              </Badge>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {visualization.type === 'metrics' && (
-              <>
-                <MetricsDisplay data={visualization.data} />
-                {visualization.data.insights && (
-                  <InsightsList insights={visualization.data.insights} />
-                )}
-                {visualization.data.recommendations && (
-                  <div className="mt-4">
-                    <RecommendationsList recommendations={visualization.data.recommendations} />
-                  </div>
-                )}
-              </>
-            )}
-            
-            {visualization.type === 'chart' && (
-              <>
-                <ChartDisplay data={visualization.data} />
-                {visualization.data.recommendations && (
-                  <RecommendationsList recommendations={visualization.data.recommendations} />
-                )}
-              </>
-            )}
-          </CardContent>
-        </Card>
+      {structuredAnalysis && (
+        <div className="space-y-4">
+          <h3 className="font-semibold">Analysis Breakdown</h3>
+          <div className="grid gap-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>Methodology</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p>{structuredAnalysis.methodology}</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Recommendation</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p>{structuredAnalysis.recommendation}</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      )}
+
+      {actions.length > 0 && settings.showActions && (
+        <div className="mt-4 space-y-2">
+          <div className="flex items-center gap-2 text-sm font-medium">
+            <Zap className="w-4 h-4 text-green-500" />
+            <span>Actions Taken</span>
+          </div>
+          <div className="space-y-2 pl-6">
+            {actions.map((action, index) => (
+              <div key={index} className="flex items-start gap-2">
+                <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0 text-green-500" />
+                <span className="text-sm">{action.description}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       )}
     </div>
   );

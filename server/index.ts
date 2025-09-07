@@ -1,8 +1,9 @@
 import 'dotenv/config';
 import express, { type Request, Response, NextFunction } from "express";
-import { registerRoutes } from "./routes";
+import { registerRoutes } from "./routes-complete";
 import { setupVite, serveStatic, log } from "./vite";
 import { pool } from "./db";
+import { websocketService } from "./services/websocketService";
 
 const app = express();
 app.use(express.json());
@@ -43,6 +44,7 @@ function validateEnvironment() {
   const requiredEnvVars = [
     'DATABASE_URL',
     'OPENAI_API_KEY',
+    'PERPLEXITY_API_KEY',
     'SESSION_SECRET'
   ];
   

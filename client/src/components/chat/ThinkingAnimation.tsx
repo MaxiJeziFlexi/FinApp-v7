@@ -6,6 +6,12 @@ interface ThinkingAnimationProps {
   stage?: 'analyzing' | 'processing' | 'synthesizing' | 'responding';
   message?: string;
   className?: string;
+  processingStages?: {
+    analyzing?: boolean;
+    gatheringData?: boolean;
+    synthesizing?: boolean;
+    responding?: boolean;
+  };
 }
 
 const thinkingStages = {
@@ -42,9 +48,10 @@ const thinkingStages = {
 export default function ThinkingAnimation({ 
   stage = 'analyzing', 
   message, 
-  className 
+  className,
+  processingStages 
 }: ThinkingAnimationProps) {
-  const [currentStage, setCurrentStage] = useState(stage);
+  const [currentStage, setCurrentStage] = useState<'analyzing' | 'processing' | 'synthesizing' | 'responding'>(stage);
   const [dots, setDots] = useState('');
   const [particles, setParticles] = useState<Array<{id: number, x: number, y: number, size: number, delay: number}>>([]);
 
@@ -73,6 +80,16 @@ export default function ThinkingAnimation({
 
   // Auto-progress through stages
   useEffect(() => {
+    if (processingStages) {
+      // Use processingStages if available
+      if (processingStages.analyzing) setCurrentStage('analyzing');
+      if (processingStages.gatheringData) setCurrentStage('processing');
+      if (processingStages.synthesizing) setCurrentStage('synthesizing');
+      if (processingStages.responding) setCurrentStage('responding');
+      return;
+    }
+
+    // Fallback to manual stage cycling if no processingStages
     if (stage) {
       setCurrentStage(stage);
       return;
@@ -87,7 +104,7 @@ export default function ThinkingAnimation({
     }, 2000);
 
     return () => clearInterval(interval);
-  }, [stage]);
+  }, [stage, processingStages]);
 
   return (
     <div className={cn(

@@ -31,8 +31,7 @@ import OnboardingForm from "@/components/financial/OnboardingForm";
 import AdvisorSelection from "@/components/financial/AdvisorSelection";
 import { PersonalizedDecisionTreeView } from "@/components/financial/PersonalizedDecisionTreeView";
 
-import ThreePanelChatInterface from "@/components/chat/ThreePanelChatInterface";
-import FanaticAgentChatWindow from "@/components/advanced/FanaticAgentChatWindow";
+import CompressedChatInterface from "@/components/chat/CompressedChatInterface";
 import FinAppAgent from "@/components/ai/FinAppAgent";
 import AchievementNotification from "@/components/financial/AchievementNotification";
 import { FinancialVisualizations3D } from "@/components/financial/FinancialVisualizations3D";
@@ -557,13 +556,9 @@ export default function FinAppHome(): ReactNode {
                         </div>
                       </div>
 
-                      <FanaticAgentChatWindow 
+                      <CompressedChatInterface 
                         userId={(currentUser as any)?.id || "demo-user"}
-                        sessionId={`fanatic_${selectedAdvisor.id}_${(currentUser as any)?.id || "demo-user"}_${Date.now()}`}
                         advisorId={selectedAdvisor.id}
-                        onMessageSent={(message) => {
-                          console.log("Fanatic AI message:", message);
-                        }}
                       />
                     </>
                   )}

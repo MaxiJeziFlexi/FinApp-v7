@@ -1,28 +1,29 @@
 import React from 'react';
-import { Bot } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 
 interface SimpleThinkingIndicatorProps {
   message?: string;
+  className?: string;
+  showDetailedSteps?: boolean;
 }
 
-export default function SimpleThinkingIndicator({ message }: SimpleThinkingIndicatorProps) {
+export default function SimpleThinkingIndicator({ 
+  message = "Processing your request...", 
+  className = "",
+  showDetailedSteps = false
+}: SimpleThinkingIndicatorProps) {
+  // ALWAYS show simple version - ignore showDetailedSteps completely
   return (
-    <div className="flex items-center gap-3 p-4 bg-muted/50 rounded-lg border max-w-md">
-      <div className="flex items-center justify-center w-8 h-8 bg-primary/10 rounded-full">
-        <Bot className="w-4 h-4 text-primary animate-pulse" />
-      </div>
-      <div>
-        <div className="flex items-center gap-1 mb-1">
-          <span className="text-sm font-medium text-muted-foreground">Thinking</span>
-          <div className="flex gap-1">
-            <div className="w-1 h-1 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-            <div className="w-1 h-1 bg-primary rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-            <div className="w-1 h-1 bg-primary rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
-          </div>
+    <div className={`flex items-center gap-3 p-3 bg-muted/30 rounded-lg border-l-4 border-primary ${className}`}>
+      <div className="flex items-center gap-2">
+        <div className="p-1.5 rounded-full bg-primary/10">
+          <Loader2 className="w-3 h-3 animate-spin text-primary" />
         </div>
-        {message && (
-          <p className="text-xs text-muted-foreground">{message}</p>
-        )}
+        <div className="flex flex-col">
+          <span className="text-sm text-muted-foreground">
+            {message}
+          </span>
+        </div>
       </div>
     </div>
   );

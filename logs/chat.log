@@ -1,0 +1,223 @@
+2025-09-05T11:55:53.168Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T11:55:53.170Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T11:55:53.170Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T11:55:53.171Z [INFO]: 🧠 Processing message: "I need help with investment advice"
+2025-09-05T11:55:55.554Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"investment_advice","confidence":0.95,"needsRealTimeData":false,"entities":[],"queryType":"advice"}
+2025-09-05T11:59:24.125Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T11:59:24.126Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T11:59:24.126Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T11:59:24.126Z [INFO]: 🧠 Processing message: "I need help with investment advice"
+2025-09-05T11:59:26.997Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"investment_advice","confidence":0.95,"needsRealTimeData":false,"entities":[],"queryType":"advice"}
+2025-09-05T12:01:05.957Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T12:01:05.957Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T12:01:05.957Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T12:01:05.957Z [INFO]: 🧠 Processing message: "I need help with investment advice"
+2025-09-05T12:01:09.497Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"investment_advice","confidence":0.95,"needsRealTimeData":false,"entities":[],"queryType":"advice"}
+2025-09-05T12:07:28.073Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T12:07:28.073Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T12:07:28.073Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T12:07:28.073Z [INFO]: 🧠 Processing message: "I need help with investment advice"
+2025-09-05T12:07:31.373Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"investment_advice","confidence":0.95,"needsRealTimeData":false,"entities":[],"queryType":"advice"}
+2025-09-05T12:08:25.518Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T12:08:25.518Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T12:08:25.518Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T12:08:25.518Z [INFO]: 🧠 Processing message: "I need help with investment advice"
+2025-09-05T12:08:28.251Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"investment_advice","confidence":0.95,"needsRealTimeData":false,"entities":[],"queryType":"advice"}
+2025-09-05T12:08:58.066Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T12:08:58.067Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T12:08:58.067Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T12:08:58.067Z [INFO]: 🧠 Processing message: "Give me full cfd coffee trading strategy"
+2025-09-05T12:09:00.103Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"commodity_trading","confidence":0.95,"needsRealTimeData":true,"entities":["coffee"],"queryType":"analysis"}
+2025-09-05T12:09:00.104Z [INFO]: 🔍 Searching: Give me full cfd coffee trading strategy current price today
+2025-09-05T12:09:00.104Z [INFO]: 🔍 Fetching real-time data from Perplexity for: Give me full cfd coffee trading strategy current price today
+2025-09-05T12:09:00.413Z [ERROR]: ❌ Real-time data fetch failed: AxiosError: Request failed with status code 400
+2025-09-05T12:09:00.413Z [INFO]: 🔄 Falling back to OpenAI for general financial information
+2025-09-05T12:09:12.557Z [INFO]: 📊 Real-time data fetched: query,response,sources,timestamp,model,isFallback
+2025-09-05T12:20:32.692Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T12:20:32.693Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T12:20:32.693Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T12:20:32.693Z [INFO]: 🧠 Processing message: "Give me full cfd coffee trading strategy"
+2025-09-05T12:20:36.437Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"commodity_trading","confidence":0.85,"needsRealTimeData":false,"entities":["cfd","coffee"],"queryType":"advice"}
+2025-09-05T12:22:26.798Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T12:22:26.798Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T12:22:26.798Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T12:22:26.798Z [INFO]: 🧠 Processing message: "Help me create a personal budget for next 4 month my sallary is 4k chf on hand , rent 1220 , insurance 200 , food 600, bills 300"
+2025-09-05T12:22:29.147Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"debt_management","confidence":0.95,"needsRealTimeData":false,"entities":["salary","rent","insurance","food","bills"],"queryType":"advice"}
+2025-09-05T12:23:56.320Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T12:23:56.320Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T12:23:56.320Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T12:23:56.320Z [INFO]: 🧠 Processing message: "I have on top off that debt of 27k zlotys"
+2025-09-05T12:23:58.819Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"debt_management","confidence":0.95,"needsRealTimeData":false,"entities":["27k zlotys"],"queryType":"analysis"}
+2025-09-05T12:25:52.889Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T12:25:52.891Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T12:25:52.891Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T12:25:52.891Z [INFO]: 🧠 Processing message: "I have 3500 CHF saved and i want to pay my debt as quick as it possible to get finnancial free"
+2025-09-05T12:25:54.771Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"debt_management","confidence":0.95,"needsRealTimeData":false,"entities":["CHF"],"queryType":"advice"}
+2025-09-05T12:27:51.535Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T12:27:51.535Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T12:27:51.535Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T12:27:51.535Z [INFO]: 🧠 Processing message: "I have 3,5 k chf and 27k zł of debt , Im earning 4k CHF expesnes you know, i want to pay it off at once."
+2025-09-05T12:27:53.913Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"debt_management","confidence":0.95,"needsRealTimeData":false,"entities":["CHF","zł"],"queryType":"advice"}
+2025-09-05T12:30:06.193Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T12:30:06.194Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T12:30:06.194Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T12:30:06.194Z [INFO]: 🧠 Processing message: "my debt is 6000 chf"
+2025-09-05T12:30:08.818Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"debt_management","confidence":0.95,"needsRealTimeData":false,"entities":["6000 chf"],"queryType":"analysis"}
+2025-09-05T12:32:51.838Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T12:32:51.838Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T12:32:51.838Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T12:32:51.838Z [INFO]: 🧠 Processing message: "again"
+2025-09-05T12:32:54.958Z [ERROR]: ❌ Intent analysis failed: SyntaxError: Unexpected token 'T', "The user's"... is not valid JSON
+2025-09-05T12:32:54.959Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"general_inquiry","confidence":0.5,"needsRealTimeData":false,"entities":[],"queryType":"general"}
+2025-09-05T12:34:42.221Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T12:34:42.221Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T12:34:42.221Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T12:34:42.221Z [INFO]: 🧠 Processing message: "again"
+2025-09-05T12:34:45.477Z [ERROR]: ❌ Intent analysis failed: SyntaxError: Unexpected token 'T', "The user's"... is not valid JSON
+2025-09-05T12:34:45.478Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"general_inquiry","confidence":0.5,"needsRealTimeData":false,"entities":[],"queryType":"general"}
+2025-09-05T12:44:29.226Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T12:44:29.226Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T12:44:29.227Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T12:44:29.227Z [INFO]: 🧠 Processing message: "again"
+2025-09-05T12:44:32.536Z [ERROR]: ❌ Intent analysis failed: SyntaxError: Unexpected token 'T', "The user's"... is not valid JSON
+2025-09-05T12:44:32.536Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"general_inquiry","confidence":0.5,"needsRealTimeData":false,"entities":[],"queryType":"general"}
+2025-09-05T12:53:23.022Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T12:53:23.022Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T12:53:23.022Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T12:53:23.022Z [INFO]: 🧠 Processing message: "I need help with investment advice"
+2025-09-05T12:53:25.021Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"investment_advice","confidence":0.95,"needsRealTimeData":false,"entities":[],"queryType":"advice"}
+2025-09-05T12:54:08.577Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T12:54:08.578Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T12:54:08.578Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T12:54:08.578Z [INFO]: 🧠 Processing message: "I need help with investment advice"
+2025-09-05T12:54:10.431Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"investment_advice","confidence":0.95,"needsRealTimeData":false,"entities":[],"queryType":"advice"}
+2025-09-05T13:09:21.758Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T13:09:21.759Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T13:09:21.759Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T13:09:21.759Z [INFO]: 🧠 Processing message: "again"
+2025-09-05T13:09:25.926Z [ERROR]: ❌ Intent analysis failed: SyntaxError: Unexpected token 'T', "The user's"... is not valid JSON
+2025-09-05T13:09:25.926Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"general_inquiry","confidence":0.5,"needsRealTimeData":false,"entities":[],"queryType":"general"}
+2025-09-05T19:56:42.893Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T19:56:42.894Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T19:56:42.894Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T19:56:42.894Z [INFO]: 🧠 Processing message: "I need help with investment advice"
+2025-09-05T19:56:45.684Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"investment_advice","confidence":0.95,"needsRealTimeData":false,"entities":[],"queryType":"advice"}
+2025-09-05T20:03:10.796Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-05T20:03:10.796Z [INFO]: 🧠 OpenAI integration ready
+2025-09-05T20:03:10.796Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-05T20:03:10.797Z [INFO]: 🧠 Processing message: "i want to short bonds on possible crack have 4k chf"
+2025-09-05T20:03:14.550Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"commodity_trading","confidence":0.85,"needsRealTimeData":true,"entities":["bonds"],"queryType":"advice"}
+2025-09-05T20:03:14.550Z [INFO]: 🔍 Searching: i want to short bonds on possible crack have 4k chf current price today
+2025-09-05T20:03:14.551Z [INFO]: 🔍 Fetching real-time data from Perplexity for: i want to short bonds on possible crack have 4k chf current price today
+2025-09-05T20:03:15.055Z [ERROR]: ❌ Real-time data fetch failed: AxiosError: Request failed with status code 400
+2025-09-05T20:03:15.055Z [INFO]: 🔄 Falling back to OpenAI for general financial information
+2025-09-05T20:03:21.555Z [INFO]: 📊 Real-time data fetched: query,response,sources,timestamp,model,isFallback
+2025-09-06T11:45:55.077Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-06T11:45:55.077Z [INFO]: 🧠 OpenAI integration ready
+2025-09-06T11:45:55.077Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-06T11:45:55.077Z [INFO]: 🧠 Processing message: "I need help with investment advice"
+2025-09-06T11:45:58.552Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"investment_advice","confidence":0.95,"needsRealTimeData":false,"entities":[],"queryType":"advice"}
+2025-09-07T11:46:36.375Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-07T11:46:36.377Z [INFO]: 🧠 OpenAI integration ready
+2025-09-07T11:46:36.377Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-07T11:46:36.377Z [INFO]: 🧠 Processing message: "What happend on cfd coffee contract yesterday"
+2025-09-07T11:46:38.639Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"commodity_trading","confidence":0.95,"needsRealTimeData":false,"entities":["cfd coffee contract"],"queryType":"analysis"}
+2025-09-07T11:48:34.953Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-07T11:48:34.953Z [INFO]: 🧠 OpenAI integration ready
+2025-09-07T11:48:34.953Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-07T11:48:34.953Z [INFO]: 🧠 Processing message: "you are perplexity or open ai"
+2025-09-07T11:48:36.399Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"None","confidence":0.1,"needsRealTimeData":false,"entities":[],"queryType":"None"}
+2025-09-07T12:09:02.723Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-07T12:09:02.723Z [INFO]: 🧠 OpenAI integration ready
+2025-09-07T12:09:02.723Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-07T12:09:02.723Z [INFO]: 🧠 Processing message: "What happend on cfd coffee contract yesterday"
+2025-09-07T12:09:05.235Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"commodity_trading","confidence":0.85,"needsRealTimeData":false,"entities":["cfd coffee contract"],"queryType":"analysis"}
+2025-09-07T12:09:48.967Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-07T12:09:48.967Z [INFO]: 🧠 OpenAI integration ready
+2025-09-07T12:09:48.967Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-07T12:09:48.967Z [INFO]: 🧠 Processing message: "3d vizualization of real time data "
+2025-09-07T12:09:50.690Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"market_data","confidence":0.85,"needsRealTimeData":true,"entities":[],"queryType":"analysis"}
+2025-09-07T12:09:50.690Z [INFO]: 🔍 Searching: 3d vizualization of real time data  current price today
+2025-09-07T12:09:50.690Z [INFO]: 🔍 Fetching real-time data from Perplexity for: 3d vizualization of real time data  current price today
+2025-09-07T12:09:51.099Z [ERROR]: ❌ Real-time data fetch failed: AxiosError: Request failed with status code 400
+2025-09-07T12:09:51.099Z [INFO]: 🔄 Falling back to OpenAI for general financial information
+2025-09-07T12:09:56.550Z [INFO]: 📊 Real-time data fetched: query,response,sources,timestamp,model,isFallback
+2025-09-07T12:13:52.079Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-07T12:13:52.080Z [INFO]: 🧠 OpenAI integration ready
+2025-09-07T12:13:52.080Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-07T12:13:52.080Z [INFO]: 🧠 Processing message: "3d vizualization of real time data "
+2025-09-07T12:13:53.718Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"market_data","confidence":0.95,"needsRealTimeData":true,"entities":[],"queryType":"analysis"}
+2025-09-07T12:13:53.726Z [INFO]: 🔍 Searching: 3d vizualization of real time data  current price today
+2025-09-07T12:13:53.728Z [INFO]: 🔍 Fetching real-time data from Perplexity for: 3d vizualization of real time data  current price today
+2025-09-07T12:13:54.013Z [ERROR]: ❌ Real-time data fetch failed: AxiosError: Request failed with status code 400
+2025-09-07T12:13:54.013Z [INFO]: 🔄 Falling back to OpenAI for general financial information
+2025-09-07T12:13:58.872Z [INFO]: 📊 Real-time data fetched: query,response,sources,timestamp,model,isFallback
+2025-09-07T12:28:19.073Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-07T12:28:19.073Z [INFO]: 🧠 OpenAI integration ready
+2025-09-07T12:28:19.073Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-07T12:28:19.073Z [INFO]: 🧠 Processing message: "3d vizualization of real time data "
+2025-09-07T12:28:21.242Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"market_data","confidence":0.85,"needsRealTimeData":true,"entities":[],"queryType":"analysis"}
+2025-09-07T12:28:21.242Z [INFO]: 🔍 Searching: 3d vizualization of real time data  current price today
+2025-09-07T12:28:21.242Z [INFO]: 🔍 Fetching real-time data from Perplexity for: 3d vizualization of real time data  current price today
+2025-09-07T12:28:21.850Z [ERROR]: ❌ Real-time data fetch failed: AxiosError: Request failed with status code 400
+2025-09-07T12:28:21.851Z [INFO]: 🔄 Falling back to OpenAI for general financial information
+2025-09-07T12:28:27.707Z [INFO]: 📊 Real-time data fetched: query,response,sources,timestamp,model,isFallback
+2025-09-07T12:44:48.018Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-07T12:44:48.018Z [INFO]: 🧠 OpenAI integration ready
+2025-09-07T12:44:48.018Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-07T12:44:48.018Z [INFO]: 🧠 Processing message: "test visualization and your new options "
+2025-09-07T12:44:49.905Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"investment_advice","confidence":0.6,"needsRealTimeData":false,"entities":[],"queryType":"advice"}
+2025-09-07T12:44:53.070Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-07T12:44:53.070Z [INFO]: 🧠 OpenAI integration ready
+2025-09-07T12:44:53.070Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-07T12:44:53.070Z [INFO]: 🧠 Processing message: "test visualization and your new options "
+2025-09-07T12:44:55.201Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"investment_advice","confidence":0.6,"needsRealTimeData":false,"entities":[],"queryType":"advice"}
+2025-09-07T12:45:33.635Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-07T12:45:33.635Z [INFO]: 🧠 OpenAI integration ready
+2025-09-07T12:45:33.635Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-07T12:45:33.635Z [INFO]: 🧠 Processing message: "show me cfd conntracts"
+2025-09-07T12:45:35.632Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"commodity_trading","confidence":0.85,"needsRealTimeData":true,"entities":["cfd contracts"],"queryType":"price_check"}
+2025-09-07T12:45:35.632Z [INFO]: 🔍 Searching: show me cfd conntracts current price today
+2025-09-07T12:45:35.632Z [INFO]: 🔍 Fetching real-time data from Perplexity for: show me cfd conntracts current price today
+2025-09-07T12:45:36.049Z [ERROR]: ❌ Real-time data fetch failed: AxiosError: Request failed with status code 400
+2025-09-07T12:45:36.050Z [INFO]: 🔄 Falling back to OpenAI for general financial information
+2025-09-07T12:45:40.300Z [INFO]: 📊 Real-time data fetched: query,response,sources,timestamp,model,isFallback
+2025-09-07T12:46:02.122Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-07T12:46:02.123Z [INFO]: 🧠 OpenAI integration ready
+2025-09-07T12:46:02.123Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-07T12:46:02.123Z [INFO]: 🧠 Processing message: "how can i create one "
+2025-09-07T12:46:04.769Z [ERROR]: ❌ Intent analysis failed: SyntaxError: Unexpected token 'T', "The user's"... is not valid JSON
+2025-09-07T12:46:04.769Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"general_inquiry","confidence":0.5,"needsRealTimeData":false,"entities":[],"queryType":"general"}
+2025-09-07T12:46:29.001Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-07T12:46:29.001Z [INFO]: 🧠 OpenAI integration ready
+2025-09-07T12:46:29.001Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-07T12:46:29.001Z [INFO]: 🧠 Processing message: "i want to apply it to my agent in vs studio "
+2025-09-07T12:46:30.939Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"None","confidence":0.95,"needsRealTimeData":false,"entities":[],"queryType":"None"}
+2025-09-07T12:47:13.304Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-07T12:47:13.305Z [INFO]: 🧠 OpenAI integration ready
+2025-09-07T12:47:13.305Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-07T12:47:13.305Z [INFO]: 🧠 Processing message: "how i need to do it drom dev perspective "
+2025-09-07T12:47:14.903Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"None","confidence":0.1,"needsRealTimeData":false,"entities":[],"queryType":"None"}
+2025-09-07T12:48:55.626Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-07T12:48:55.626Z [INFO]: 🧠 OpenAI integration ready
+2025-09-07T12:48:55.626Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-07T12:48:55.626Z [INFO]: 🧠 Processing message: "3d vizualization of real time data "
+2025-09-07T12:48:57.306Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"market_data","confidence":0.85,"needsRealTimeData":true,"entities":[],"queryType":"analysis"}
+2025-09-07T12:48:57.306Z [INFO]: 🔍 Searching: 3d vizualization of real time data  current price today
+2025-09-07T12:48:57.307Z [INFO]: 🔍 Fetching real-time data from Perplexity for: 3d vizualization of real time data  current price today
+2025-09-07T12:48:57.596Z [ERROR]: ❌ Real-time data fetch failed: AxiosError: Request failed with status code 400
+2025-09-07T12:48:57.596Z [INFO]: 🔄 Falling back to OpenAI for general financial information
+2025-09-07T12:49:06.256Z [INFO]: 📊 Real-time data fetched: query,response,sources,timestamp,model,isFallback
+2025-09-07T12:50:17.390Z [INFO]: ✅ Enhanced Chat Service initialized
+2025-09-07T12:50:17.391Z [INFO]: 🧠 OpenAI integration ready
+2025-09-07T12:50:17.391Z [INFO]: 🔍 Perplexity AI integration ready
+2025-09-07T12:50:17.391Z [INFO]: 🧠 Processing message: "but coding wise its possible to create this :However, I must reiterate that as an AI, I am unable to access or present real-time data. Various software and platforms out there can provide you with 3D visualization of real-time financial data. Tools like Tableau, Power BI, or D3.js are often used for these purposes.
+
+These tools allow you to plot the data on a three-dimensional graph, with axes typically representing factors like time, price, volume of transactions, or any other relevant parameter. This three-dimensional view can provide a more detailed and dynamic understanding of the data.
+
+Please remember, the accuracy and reliability of the data depend heavily on the source from which it's obtained. Always ensure you're using a reliable source for your data, and interpret the visualizations in the context of broader market trends and your individual financial goals.
+
+As with any financial decisions, I strongly recommend consulting with a certified financial advisor to understand the implications and risks. They can provide personalized advice based on your individual financial situation and goals.
+
+"
+2025-09-07T12:50:19.796Z [INFO]: 🎯 Intent Analysis: {"primaryIntent":"investment_advice","confidence":0.95,"needsRealTimeData":false,"entities":["Tableau","Power BI","D3.js"],"queryType":"advice"}

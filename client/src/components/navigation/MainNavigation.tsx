@@ -135,6 +135,14 @@ const adminItems = [
     description: 'Developer tools & analytics',
     badge: 'Dev',
     restricted: true
+  },
+  {
+    path: '/visualization-test',
+    label: '3D Visualization',
+    icon: BarChart3,
+    description: 'Test 3D financial visualizations',
+    badge: 'Test',
+    restricted: true
   }
 ];
 
